@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindCare - Mental Health Support</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-brain"></i>
+                    <span>MindCare</span>
+                </div>
+            </div>
+            
+            <div class="sidebar-content">
+                <div class="quick-actions">
+                    <h3><i class="fas fa-bolt"></i> Quick Topics</h3>
+                    <button class="quick-btn" data-message="I'm feeling anxious">
+                        <i class="fas fa-wind"></i> Anxiety
+                    </button>
+                    <button class="quick-btn" data-message="I feel sad today">
+                        <i class="fas fa-cloud-rain"></i> Sadness
+                    </button>
+                    <button class="quick-btn" data-message="I'm very stressed">
+                        <i class="fas fa-fire"></i> Stress
+                    </button>
+                    <button class="quick-btn" data-message="I feel lonely">
+                        <i class="fas fa-user-slash"></i> Loneliness
+                    </button>
+                    <button class="quick-btn" data-message="Help me with coping strategies">
+                        <i class="fas fa-toolbox"></i> Coping Skills
+                    </button>
+                    <button class="quick-btn" data-message="Guide me through mindfulness">
+                        <i class="fas fa-spa"></i> Mindfulness
+                    </button>
+                    <button class="quick-btn" data-message="I need motivation">
+                        <i class="fas fa-rocket"></i> Motivation
+                    </button>
+                    <button class="quick-btn" data-message="I have sleep problems">
+                        <i class="fas fa-moon"></i> Sleep Issues
+                    </button>
+                </div>
+                
+                <div class="mood-tracker">
+                    <h3><i class="fas fa-chart-line"></i> Current Mood</h3>
+                    <div class="mood-display" id="moodDisplay">
+                        <div class="mood-emoji">🤔</div>
+                        <div class="mood-text">Share how you're feeling</div>
+                    </div>
+                    <div class="mood-bar">
+                        <div class="mood-fill" id="moodFill" style="width: 50%"></div>
+                    </div>
+                </div>
+                
+                <div class="resources-section">
+                    <h3><i class="fas fa-phone-alt"></i> Crisis Resources</h3>
+                    <div class="resource-item">
+                        <span class="resource-name">988 Lifeline</span>
+                        <span class="resource-number">Call/Text 988</span>
+                    </div>
+                    <div class="resource-item">
+                        <span class="resource-name">Crisis Text</span>
+                        <span class="resource-number">Text HOME to 741741</span>
+                    </div>
+                    <div class="resource-item">
+                        <span class="resource-name">Emergency</span>
+                        <span class="resource-number">Call 911</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sidebar-footer">
+                <button class="new-chat-btn" id="newChatBtn">
+                    <i class="fas fa-plus"></i> New Conversation
+                </button>
+                <p class="disclaimer">
+                    <i class="fas fa-info-circle"></i>
+                    Not a substitute for professional help
+                </p>
+            </div>
+        </aside>
+
+        <!-- Main Chat Area -->
+        <main class="chat-main">
+            <!-- Header -->
+            <header class="chat-header">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="header-info">
+                    <div class="bot-status">
+                        <div class="status-dot online"></div>
+                        <h2>MindCare Support</h2>
+                    </div>
+                    <p class="status-text">Always here for you • Confidential</p>
+                </div>
+                <div class="header-actions">
+                    <div class="sentiment-badge" id="sentimentBadge" title="Detected sentiment">
+                        <i class="fas fa-heart"></i>
+                        <span id="sentimentText">Neutral</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <!-- Welcome Message -->
+                <div class="welcome-container" id="welcomeContainer">
+                    <div class="welcome-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h2>Welcome to MindCare</h2>
+                    <p>A safe, confidential space to express your feelings.<br>
+                    I'm here to listen, support, and guide you.</p>
+                    <div class="welcome-cards">
+                        <div class="welcome-card" data-message="I need someone to talk to">
+                            <i class="fas fa-comments"></i>
+                            <span>Talk about feelings</span>
+                        </div>
+                        <div class="welcome-card" data-message="Help me with coping strategies">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <span>Coping strategies</span>
+                        </div>
+                        <div class="welcome-card" data-message="Guide me through a breathing exercise">
+                            <i class="fas fa-lungs"></i>
+                            <span>Breathing exercise</span>
+                        </div>
+                        <div class="welcome-card" data-message="I want to learn about mindfulness">
+                            <i class="fas fa-spa"></i>
+                            <span>Mindfulness</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Typing Indicator -->
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-avatar">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="chat-input-container">
+                <div class="input-wrapper">
+                    <textarea 
+                        id="messageInput" 
+                        placeholder="Share what's on your mind... (Press Enter to send)"
+                        rows="1"
+                        maxlength="1000"
+                    ></textarea>
+                    <div class="input-actions">
+                        <span class="char-count" id="charCount">0/1000</span>
+                        <button class="send-btn" id="sendBtn" disabled>
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+                <p class="input-disclaimer">
+                    MindCare provides support, not professional therapy. 
+                    If you're in crisis, please call <strong>988</strong>.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.2/socket.io.js"></script>
+    <script src="/js/chat.js"></script>
+</body>
+</html>
